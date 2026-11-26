@@ -1,71 +1,190 @@
+
 <!DOCTYPE html>
-<html >
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Network Intrusion Detection System</title>
-  <link rel="stylesheet" href="static/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Intrusion Detection System</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
- <div class="login">
-	<h1 style="color:blue;">Network Intrusion Detection System</h1>
 
-     <!-- Main Input For Receiving Query to our ML -->
-    <form action="{{ url_for('predict')}}"method="post">
-        <label for="attack">Attack:</label>
-        <select id="attack" name="attack">
-          <option value="0">Other</option>
-          <option value="1">neptune</option>
-          <option value="2">normal</option>
-          <option value="3">satan</option>
-        </select><br><br>
+<div class="dashboard">
 
-        <label for="count">Number of connections to the same destination host as the current connection in the past two seconds :</label>
-    	<input type="text" name="count" placeholder="count" required="required" /><br><br>
+    <header class="header">
+        <div class="logo">🛡️</div>
+        <div>
+            <h1>Network Intrusion Detection</h1>
+            <p>AI-Powered Network Security Analysis System</p>
+        </div>
+        <div class="status">
+            <span class="status-dot"></span>
+            System Active
+        </div>
+    </header>
 
-    	<label for="dst_host_diff_srv_rate">The percentage of connections that were to different services, among the connections aggregated in dst_host_count :</label>
-        <input type="text" name="dst_host_diff_srv_rate" placeholder="dst_host_diff_srv_rate" required="required" /><br><br>
+    <section class="welcome">
+        <h2>Welcome to Security Analysis</h2>
+        <p>Enter network connection details below to detect
+           suspicious activities and identify potential attacks.</p>
+    </section>
 
-        <label for="dst_host_same_src_port_rate">The percentage of connections that were to the same source port, among the connections aggregated in dst_host_srv_count :</label>
-		<input type="text" name="dst_host_same_src_port_rate" placeholder="dst_host_same_src_port_rate" required="required" /><br><br>
+    <form action="{{ url_for('predict') }}" method="post">
 
-		<label for="dst_host_same_srv_rate">The percentage of connections that were to the same service, among the connections aggregated in dst_host_count :</label>
-		<input type="text" name="dst_host_same_srv_rate" placeholder="dst_host_same_srv_rate" required="required" /><br><br>
+        <div class="section-title">
+            <span>01</span>
+            <div>
+                <h3>Network Information</h3>
+                <p>Specify the network connection details</p>
+            </div>
+        </div>
 
-		<label for="dst_host_srv_count">Number of connections having the same port number :</label>
-		<input type="text" name="dst_host_srv_count" placeholder="dst_host_srv_count" required="required" /><br><br>
+        <div class="form-grid">
 
-		<label for="flag">Status of the connection –Normal or Error :</label>
-		<select id="flag" name="flag">
-          <option value="0">Other</option>
-          <option value="1">S0</option>
-          <option value="2">SF</option>
-        </select><br><br>
+            <div class="form-group">
+                <label for="attack">Attack Type</label>
+                <select id="attack" name="attack" required>
+                    <option value="0">Other</option>
+                    <option value="1">Neptune</option>
+                    <option value="2">Normal</option>
+                    <option value="3">Satan</option>
+                </select>
+            </div>
 
-        <label for="last_flag">Last Flag :</label>
-    	<input type="text" name="last_flag" placeholder="last_flag" required="required" /><br><br>
+            <div class="form-group">
+                <label for="count">Connection Count</label>
+                <input type="text" id="count" name="count"
+                placeholder="Enter connection count" required>
+            </div>
 
-    	<label for="logged_in">1 if successfully logged in; 0 otherwise :</label>
-        <input type="text" name="logged_in" placeholder="logged_in" required="required" /><br><br>
+            <div class="form-group">
+                <label for="dst_host_diff_srv_rate">
+                    Different Service Rate
+                </label>
+                <input type="text" id="dst_host_diff_srv_rate"
+                name="dst_host_diff_srv_rate"
+                placeholder="Enter percentage" required>
+            </div>
 
-    	<label for="same_srv_rate">The percentage of connections that were to the same service, among the connections aggregated in count :</label>
-        <input type="text" name="same_srv_rate" placeholder="same_srv_rate" required="required" /><br><br>
+            <div class="form-group">
+                <label for="dst_host_same_src_port_rate">
+                    Same Source Port Rate
+                </label>
+                <input type="text" id="dst_host_same_src_port_rate"
+                name="dst_host_same_src_port_rate"
+                placeholder="Enter percentage" required>
+            </div>
 
-        <label for="serror_rate">The percentage of connections that have activated the flag (4) s0, s1, s2 or s3, among the connections aggregated in count :</label>
-        <input type="text" name="serror_rate" placeholder="serror_rate" required="required" /><br><br>
+            <div class="form-group">
+                <label for="dst_host_same_srv_rate">
+                    Same Service Rate
+                </label>
+                <input type="text" id="dst_host_same_srv_rate"
+                name="dst_host_same_srv_rate"
+                placeholder="Enter percentage" required>
+            </div>
 
-		<label for="service_http">Destination network service used http or not :</label>
-		<select id="service_http" name="service_http">
-          <option value="0">No</option>
-          <option value="1">Yes</option>
-        </select><br><br>
+            <div class="form-group">
+                <label for="dst_host_srv_count">
+                    Destination Host Service Count
+                </label>
+                <input type="text" id="dst_host_srv_count"
+                name="dst_host_srv_count"
+                placeholder="Enter service count" required>
+            </div>
 
-        <button type="submit" class="btn btn-primary btn-block btn-large">Predict</button>
+        </div>
+
+        <div class="section-title">
+            <span>02</span>
+            <div>
+                <h3>Connection Status</h3>
+                <p>Provide connection and authentication information</p>
+            </div>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="flag">Connection Flag</label>
+                <select id="flag" name="flag" required>
+                    <option value="0">Other</option>
+                    <option value="1">S0</option>
+                    <option value="2">SF</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="last_flag">Last Flag</label>
+                <input type="text" id="last_flag"
+                name="last_flag" placeholder="Enter last flag" required>
+            </div>
+
+            <div class="form-group">
+                <label for="logged_in">Login Status</label>
+                <input type="text" id="logged_in"
+                name="logged_in" placeholder="0 or 1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="same_srv_rate">Same Service Rate</label>
+                <input type="text" id="same_srv_rate"
+                name="same_srv_rate"
+                placeholder="Enter percentage" required>
+            </div>
+
+            <div class="form-group">
+                <label for="serror_rate">Connection Error Rate</label>
+                <input type="text" id="serror_rate"
+                name="serror_rate"
+                placeholder="Enter percentage" required>
+            </div>
+
+            <div class="form-group">
+                <label for="service_http">HTTP Service</label>
+                <select id="service_http" name="service_http" required>
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="predict-btn">
+            🛡️ Analyze Network Traffic
+        </button>
+
     </form>
-   <br>
+
     {% if output %}
-       <h3> Attack Class should be <b style="color:red;">{{ output }}</b>  </h3>
+    <div class="result-card">
+        <div class="result-icon">🔍</div>
+        <h3>Prediction Analysis Complete</h3>
+        <p>Detected Attack Classification</p>
+
+        <div class="result-value">{{ output }}</div>
+
+        {% if output == 'Normal' %}
+            <div class="result-message normal">
+                ✓ Normal network traffic detected.
+            </div>
+        {% else %}
+            <div class="result-message attack">
+                ⚠ Potential security threat detected.
+            </div>
+        {% endif %}
+    </div>
     {% endif %}
-   </div>
+
+    <footer>
+        <p>Network Intrusion Detection System</p>
+        <p>Powered by Machine Learning | AI-Based Network Security</p>
+    </footer>
+
+</div>
+
 </body>
 </html>
